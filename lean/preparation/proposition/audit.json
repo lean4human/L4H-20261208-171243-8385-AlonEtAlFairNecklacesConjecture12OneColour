@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower endpoint t = 5 is included. An empty necklace, if admitted, has the unique empty assignment, zero quotas, zero cuts and EF1 with zero values.",
+      "clause": "one-colour-domain",
+      "conclusion": "The assertion covers every positive-length open single-colour necklace in this range.",
+      "definitions": "Fin (t * m) indexes the finite line of distinct bead positions, all of the same colour.",
+      "dependencies": "Natural-number multiplication and the standard finite type Fin suffice for the domain.",
+      "hypotheses": "Five or more recipients and a positive single-colour multiplicity divisible by t give exactly tm beads with m ≥ 1.",
+      "nonvacuity": "For example t = 5 and m = 1 gives five bead positions, and the arbitrary valuation may be chosen nonconstant.",
+      "quantifiers": "The target ranges over every pair of admissible t and m.",
+      "scope_and_credit": "The chosen scope is the k = 1, t ≥ 5 entry of Table 1, with the one-colour parametrization in §1.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero valuation gives EF1 for any balanced assignment. Positive unequal valuations also belong to the domain.",
+      "clause": "common-nonnegative-valuation",
+      "conclusion": "The assignment can depend on the common valuation.",
+      "definitions": "The same real-valued function v evaluates every bundle by a finite sum.",
+      "dependencies": "The target uses Mathlib real numbers and their standard order and additive structure.",
+      "hypotheses": "Values may be any nonnegative reals, including zero and equal values.",
+      "nonvacuity": "The pointwise nonnegativity constraint entails no quota, cut, or EF1 guarantee.",
+      "quantifiers": "Every valuation is quantified before the existential assignment, and every bead is covered by the nonnegativity hypothesis.",
+      "scope_and_credit": "Definition 1.1 and §1.2 specify a shared valuation. Independent valuations are the subject of Question 6.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least positive quota is m = 1, where any bijective assignment has singleton bundles.",
+      "clause": "allocation-and-quota",
+      "conclusion": "Every position is allocated exactly once, with exactly m in each bundle.",
+      "definitions": "The total function owner assigns one recipient to each position. The bundles are its fibres, so they partition the positions.",
+      "dependencies": "The definitions use Fin, the universal finset, filtering and cardinality.",
+      "hypotheses": "For a single colour, equal colour counts in the partition of tm positions are equivalent to having m positions in each of the t bundles.",
+      "nonvacuity": "A balanced assignment exists by assigning successive blocks of size m. For varying valuations it need not satisfy EF1.",
+      "quantifiers": "For each instance there is a single allocation satisfying the quota for every recipient.",
+      "scope_and_credit": "This is the fairness condition of Definition 1.1 specialized to one colour.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last position has no successor and contributes nothing, so there is no cut across the two ends.",
+      "clause": "cuts-in-the-line",
+      "conclusion": "The least number of cuts realizing the allocation is at most the stated budget. Cutting at every owner change realizes the assignment.",
+      "definitions": "The cut count adds one per linear successor whose owner is different. Its maximal constant-owner runs are the pieces.",
+      "dependencies": "The Lean definition computes the count by a finite filter, using the successor only when it lies in Fin n.",
+      "hypotheses": "With k = 1, (t − 1)(k + 1) is 2(t − 1). Natural subtraction is exact since t ≥ 5.",
+      "nonvacuity": "The condition excludes assignments with too many alternating recipient changes even if every bundle has the required size.",
+      "quantifiers": "The same single assignment must obey the cut bound.",
+      "scope_and_credit": "Definition 1.1 defines cuts by adjacent changes. Theorem 3.3 supplies the tight worst-case lower bound without supplying the conjectured upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ties for the largest bead value do not affect the inequality. For i = j it follows from nonnegativity. For m = 1 the right-hand value after deletion is zero.",
+      "clause": "envy-free-up-to-one",
+      "conclusion": "The value of i's full bundle is at least the value of j's bundle after removing a most valuable bead, as required by Definition 1.1.",
+      "definitions": "The total is the sum over the bundle. The maximum is the supremum of a finite nonempty bundle, giving its largest bead value, with zero for the empty bundle.",
+      "dependencies": "The target uses finite sums and Finset.sup' on the real numbers.",
+      "hypotheses": "The values are nonnegative and the quota m ≥ 1 makes each witness bundle nonempty.",
+      "nonvacuity": "With m > 1 the inequality can fail for a balanced assignment if one bundle contains all the positive beads and at least two of them are positive.",
+      "quantifiers": "The formula is required for every ordered pair i, j of recipients under the same allocation.",
+      "scope_and_credit": "This is exactly the common-valuation EF1 formula of Definition 1.1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fe0c37efc5371a6c6c521a43f2ffc3457d5436acfbb37db0fd21c407bd5a8908",
+  "repository": "lean4human/L4H-20261208-171243-8385-AlonEtAlFairNecklacesConjecture12OneColour",
+  "reviewer_operation": "site-review-YM0K4Gq7rv3INjefDPtIVV4wPqXsqDEN28pA8EkJsho",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript and Chinese publication text state the same specialization of the fixed paper. The single-colour divisibility condition is represented by tm, and equal colour counts are precisely the quotas m. The quantifier order admits valuation-dependent assignments. The owner encoding preserves partitions, cut count and the all-pairs EF1 formula in both directions. The empty instance is trivial if included. Theorem 3.3 supplies a matching lower bound and §6.1 leaves the general upper bound conditional on a Darboux analogue.",
+  "source_digest": "ba2dc8ee4906daacb1a719b51a9c6b58594a09384ab72b3206e9da021d45e206",
+  "target_id": "proposition"
+}
