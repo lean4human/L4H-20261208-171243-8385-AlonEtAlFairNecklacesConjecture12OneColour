@@ -24,6 +24,30 @@
           "value": "这一猜想可确定五人及以上等颗数、EF1 分割单色珠链所需的最坏情形最优切口数。定理 3.3 给出了至少需要 2(t−1) 刀的实例。"
         }
       },
+      "review": {
+        "boundary_cases": "The last bead does not wrap around. The singleton quota is included and the empty bundle maximum is zero by convention. The empty necklace, if allowed, is solved by its empty assignment.",
+        "correspondence": {
+          "conclusion": "A single allocation has exact quota m per recipient, at most 2(t − 1) cuts and v(B_i) ≥ v(B_j) − M(B_j) for all ordered i, j.",
+          "correspondence": "Relabel positions and recipients by zero-based Fin indices. Every partition into labelled bundles defines its owner map, and the fibres of any owner map give such a partition. Cuts at exactly the owner changes give the fewest cuts realizing it.",
+          "definitions": "Total assignments label the positions in line order. Bundles are their fibres. Totals and maxima use the same valuation. Cuts count successor positions with different owners.",
+          "hypotheses": "The sole colour has positive multiplicity tm, with t ≥ 5 and m ≥ 1. One arbitrary common nonnegative real valuation precedes the choice of allocation.",
+          "reviewer": "site-review-YM0K4Gq7rv3INjefDPtIVV4wPqXsqDEN28pA8EkJsho",
+          "scope": "Positive-length one-colour open necklaces with at least five recipients. Corollary 4.2 and Theorem 5.1 cover two and three. Table 1 and §6.1 report six cuts for four. The extension to general t in §6.1 is conditional.",
+          "source_statement": "Definition 1.1 and Conjecture 1.2 on p. 2, specialized to the k = 1, t ≥ 5 cell of Table 1 on p. 4 and the open range in §6.1 on p. 23 of arXiv:2612.09956v1."
+        },
+        "dependencies": "The frozen Target.lean independently elaborated under Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, trust=0 and autoImplicit=false. The target uses standard finite types, filtered finsets, sums, real order and finite supremum.",
+        "domains": "Natural counts with explicit positive lower bounds, positions Fin (t * m), recipients Fin t and real values with pointwise nonnegativity. There is one shared valuation.",
+        "evidence": {
+          "audit_sha256": "c317c0881aa6d17e9bc7a6411825a4342432584d974623b9c75ee5407fa9b6f9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fe0c37efc5371a6c6c521a43f2ffc3457d5436acfbb37db0fd21c407bd5a8908"
+        },
+        "nonvacuity": "Admissible instances exist for every t ≥ 5 and m ≥ 1. The input hypotheses place no cut or EF1 constraint on any assignment.",
+        "preparer": "site-publication-ddc3d274c992beaf49d6a4f61e13cedc0091d840",
+        "reviewer": "site-review-YM0K4Gq7rv3INjefDPtIVV4wPqXsqDEN28pA8EkJsho",
+        "source_sha256": "ba2dc8ee4906daacb1a719b51a9c6b58594a09384ab72b3206e9da021d45e206",
+        "target_digest": "49266922723fe13c0aa0a1a39ff72c8b6cd9795fb7dde537fdc20acd6198436f"
+      },
       "source": {
         "authors": [
           "Noga Alon",
@@ -37,7 +61,7 @@
         "revision": "ddc3d274c992beaf49d6a4f61e13cedc0091d840",
         "sha256": "ba2dc8ee4906daacb1a719b51a9c6b58594a09384ab72b3206e9da021d45e206"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "49266922723fe13c0aa0a1a39ff72c8b6cd9795fb7dde537fdc20acd6198436f"
     }
   }
