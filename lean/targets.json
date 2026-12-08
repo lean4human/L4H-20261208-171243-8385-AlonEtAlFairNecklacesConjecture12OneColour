@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-171243-8385-AlonEtAlFairNecklacesConjecture12OneColour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $t\\ge 5$ and $m\\ge 1$, let an open necklace consist of $tm$ beads of one colour. Give each bead $x$ an arbitrary nonnegative real value $v(x)$, shared by all thieves. Show that at most $2(t-1)$ cuts between consecutive beads suffice to divide the necklace into pieces and assign the pieces to $t$ thieves so that each bundle $B_i$ contains exactly $m$ beads and the bundles are envy-free up to one bead (EF1).\n\nWrite $v(B)=\\sum_{x\\in B}v(x)$ for the total value of a bundle and $M(B)$ for the value of its most valuable bead. The EF1 condition is the following inequality for every pair $i,j$.\n$$\nv(B_i)\\ge v(B_j)-M(B_j).\n$$",
+          "title": "Alon–Grabarz–Grytczuk–Więcławska Conjecture 1.2 for one-colour necklaces with five or more thieves",
+          "value": "The conjecture would determine the optimal worst-case number of cuts for dividing a one-colour necklace into equally large EF1 bundles among five or more thieves. Theorem 3.3 gives instances requiring 2(t−1) cuts."
+        },
+        "zh": {
+          "statement": "对任意整数 $t\\ge 5$ 和 $m\\ge 1$，取一条由 $tm$ 颗同色珠子组成的开链。为每颗珠子 $x$ 任意指定一个所有盗贼共用的非负实数价值 $v(x)$。证明只需在相邻珠子之间切至多 $2(t-1)$ 刀，就能将所得各段分配给 $t$ 名盗贼，使每份 $B_i$ 恰含 $m$ 颗珠子，且满足至多去掉一颗珠子即无嫉妒（EF1）。\n\n记 $v(B)=\\sum_{x\\in B}v(x)$ 为一份珠子的总价值，$M(B)$ 为该份中价值最高的珠子的价值。EF1 要求每一对 $i,j$ 都满足下式。\n$$\nv(B_i)\\ge v(B_j)-M(B_j).\n$$",
+          "title": "Alon–Grabarz–Grytczuk–Więcławska 单色珠链公平切分猜想 1.2（五人及以上）",
+          "value": "这一猜想可确定五人及以上等颗数、EF1 分割单色珠链所需的最坏情形最优切口数。定理 3.3 给出了至少需要 2(t−1) 刀的实例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Noga Alon",
+          "Zuzanna Grabarz",
+          "Jarosław Grytczuk",
+          "Marta Więcławska"
+        ],
+        "locator": "Definition 1.1 and Conjecture 1.2, p. 2. The remaining one-colour range is the k = 1, t ≥ 5 entry of Table 1, p. 4, and §6.1, p. 23.",
+        "path": "README.md",
+        "prior_credit": "Alon, Grabarz, Grytczuk and Więcławska prove the one-colour cases for two and three thieves in Corollary 4.2 and Theorem 5.1. Table 1 and §6.1 report a six-cut result for four thieves and outline its proof. For five or more thieves, Table 1 lists the one-colour case as open. Section 6.1 gives an approach conditional on an analogue of the discrete Darboux property. Theorem 3.3 with k = 1 establishes the matching lower bound for every t ≥ 2.",
+        "revision": "ddc3d274c992beaf49d6a4f61e13cedc0091d840",
+        "sha256": "ba2dc8ee4906daacb1a719b51a9c6b58594a09384ab72b3206e9da021d45e206"
+      },
+      "state": "preparing",
+      "target_digest": "49266922723fe13c0aa0a1a39ff72c8b6cd9795fb7dde537fdc20acd6198436f"
+    }
+  }
 }
